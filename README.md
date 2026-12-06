@@ -17,7 +17,7 @@
 
 ## Tecnologías
 
-Java 17 · Spring Boot 3.3 · Maven · MySQL · Spring Data JPA · Spring Security · Thymeleaf · OpenPDF · JavaMail.
+Java 17 · Spring Boot 3.3 · Maven · MySQL · Spring Data JPA · Spring Security · Thymeleaf · OpenPDF · JavaMail · springdoc-openapi (Swagger).
 
 ## Pasos para correr la aplicación
 
@@ -101,3 +101,32 @@ Validaciones de carga implementadas por los integrantes:
 - Patente argentina válida (`AB123CD` o `ABC123`); se normaliza a mayúsculas y sin espacios ni guiones. _Juandome11._
 - Un plato no puede repetir el nombre de otro de la misma unidad. _Juandome11._
 - Dos unidades del mismo festival no pueden tener el mismo nombre comercial. _Juandome11._
+
+## ApiRest (Hito 3)
+
+API REST del sistema, documentada y probada con **Swagger**. Se desarrolla en la rama `api-rest`: cada integrante hace un controlador REST dentro de `controllers/api` con un endpoint **POST** y un endpoint **GET** (que filtra por al menos tres parámetros), y lo incorpora a `api-rest` con un Pull Request. Guía para armar un controlador: [docs/GUIA_API_REST.md](docs/GUIA_API_REST.md).
+
+**Swagger:** con la aplicación levantada, abrir http://localhost:8080/swagger-ui/index.html (la definición en JSON está en `/v3/api-docs`).
+
+**Autenticación:** todos los endpoints de `/api/**` usan **HTTP Basic** con los usuarios del sistema. En Swagger se toca **Authorize**, se ingresa usuario y contraseña, y a partir de ahí **Try it out** funciona en todos los endpoints.
+
+| Rol | Usuario | Contraseña |
+|---|---|---|
+| Administrador | `admin` | `admin123` |
+| Responsable | `resp.parrilla` | `resp123` |
+| Empleado | `lucia.cocina@epicentro.test` | `emp123` |
+
+**Errores:** todos los endpoints responden los errores en el mismo formato JSON (`status`, `error`, `mensaje`, `detalles`, `fecha`). 400 si falla una validación o una regla de negocio, 401 si falta autenticación, 403 si el usuario no tiene permiso.
+
+### Controladores y endpoints por integrante
+
+| Integrante | Controlador | Endpoint | Parámetros | PR |
+|---|---|---|---|---|
+| Juandome11 | `EmpleadoApiController` (`/api/empleados`) | `POST /api/empleados`: alta de un cocinero o cajero en la unidad del responsable | Cuerpo JSON: `tipo`, `rolCocina` o `turno`, `nombre`, `apellido`, `dni`, `email`, `fechaNacimiento`, `fechaIngreso` | [PR #7](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/7) |
+| Juandome11 | | `GET /api/empleados`: empleados activos de la unidad | `texto` (nombre o apellido), `dni`, `tipo` (`COCINERO` o `CAJERO`); todos opcionales | [PR #7](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/7) |
+| MarioArcade | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
+| MarioArcade | | `GET` _(a completar)_ | | _a completar_ |
+| nahuelp22 | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
+| nahuelp22 | | `GET` _(a completar)_ | | _a completar_ |
+| richarttttt | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
+| richarttttt | | `GET` _(a completar)_ | | _a completar_ |
