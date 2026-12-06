@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: jdbc:mysql://localhost:3306/bd_epicentro_gourmet_hito2?createDatabaseIfNotExist=true&serverTimezone=America/Argentina/Buenos_Aires
+    username: root
+    password: root
   jpa:
     show-sql: true
     hibernate:
@@ -12,11 +12,19 @@ spring:
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
-    username: ${MAIL_USERNAME:}
-    password: ${MAIL_PASSWORD:}
+    username: micuenta@gmail.com
+    password: noche
     properties:
       mail.smtp.auth: true
       mail.smtp.starttls.enable: true
+
+# Swagger (Hito 3): solo documenta la API REST (/api/**), no las pantallas del sitio
+springdoc:
+  paths-to-match: /api/**
+  swagger-ui:
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
 
 app:
   mail:
