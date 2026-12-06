@@ -124,7 +124,7 @@ API REST del sistema, documentada y probada con **Swagger**. Se desarrolla en la
 |---|---|---|---|---|
 | Juandome11 | `EmpleadoApiController` (`/api/empleados`) | `POST /api/empleados`: alta de un cocinero o cajero en la unidad del responsable | Cuerpo JSON: `tipo`, `rolCocina` o `turno`, `nombre`, `apellido`, `dni`, `email`, `fechaNacimiento`, `fechaIngreso` | [PR #7](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/7) |
 | Juandome11 | | `GET /api/empleados`: empleados activos de la unidad | `texto` (nombre o apellido), `dni`, `tipo` (`COCINERO` o `CAJERO`); todos opcionales | [PR #7](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/7) |
-| MarioArcade | "FestivalController" | `POST/api/festivales`:Alta de Festival|Cuerpo JSON: nombre, temporada, fechaInicio, fechaFin, duracionDias, costo{ costoPorSuperficie, costoPorMontaje, plusElectricidad, sueldoBase, montoAnioAntiguedad, plusCocinero, plusCocineroAyudante, plusLavaplatos | PR #8(https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/8) |
+| MarioArcade | "FestivalController" | `POST/api/festivales`:Alta de Festival|Cuerpo JSON: nombre, temporada, fechaInicio, fechaFin, duracionDias, costo{ costoPorSuperficie, costoPorMontaje, plusElectricidad, sueldoBase, montoAnioAntiguedad, plusCocinero, plusCocineroAyudante, plusLavaplatos | [PR #8](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/8) |
 | MarioArcade | | `GET` _(a completar)_ | | _a completar_ |
 | nahuelp22 | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
 | nahuelp22 | | `GET` _(a completar)_ | | _a completar_ |
