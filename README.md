@@ -126,7 +126,7 @@ API REST del sistema, documentada y probada con **Swagger**. Se desarrolla en la
 | Juandome11 | | `GET /api/empleados`: empleados activos de la unidad | `texto` (nombre o apellido), `dni`, `tipo` (`COCINERO` o `CAJERO`); todos opcionales | [PR #7](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/7) |
 | MarioArcade | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
 | MarioArcade | | `GET` _(a completar)_ | | _a completar_ |
-| nahuelp22 | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
-| nahuelp22 | | `GET` _(a completar)_ | | _a completar_ |
+| nahuelp22 | `RentabilidadApiController` (`/api`) | `POST /api/platos`: alta de un plato en la unidad del responsable | Cuerpo JSON: `nombre`, `precioVenta`, `costoProduccion` | [PR #9](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/9) |
+| nahuelp22 | | `GET /api/rentabilidad`: rentabilidad neta de las unidades de un festival (solo ADMIN) | `festivalId` (obligatorio), `unidad`, `desde`, `hasta` (opcionales) | [PR #9](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/9) |
 | richarttttt | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
 | richarttttt | | `GET` _(a completar)_ | | _a completar_ |
