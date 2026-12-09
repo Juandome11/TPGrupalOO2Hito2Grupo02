@@ -128,5 +128,5 @@ API REST del sistema, documentada y probada con **Swagger**. Se desarrolla en la
 | MarioArcade | | `GET` _(a completar)_ | | _a completar_ |
 | nahuelp22 | `RentabilidadApiController` (`/api`) | `POST /api/platos`: alta de un plato en la unidad del responsable | Cuerpo JSON: `nombre`, `precioVenta`, `costoProduccion` | [PR #9](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/9) |
 | nahuelp22 | | `GET /api/rentabilidad`: rentabilidad neta de las unidades de un festival (solo ADMIN) | `festivalId` (obligatorio), `unidad`, `desde`, `hasta` (opcionales) | [PR #9](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/9) |
-| richarttttt | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
-| richarttttt | | `GET` _(a completar)_ | | _a completar_ |
+| richarttttt | PedidoRestController (/api/pedidos) | POST /api/pedidos: alta de un pedido con sus detalles validando fecha actual, existencia de unidad y platos, y misma unidad de venta | Cuerpo JSON: unidadId, fecha, detalles (platoId, cantidad) | [PR #10](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/10) |
+| richarttttt | | GET /api/pedidos: consulta de pedidos filtrados | fecha, festivalId, unidadId; todos opcionales | [PR #10](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/10) |
