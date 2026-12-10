@@ -124,8 +124,8 @@ API REST del sistema, documentada y probada con **Swagger**. Se desarrolla en la
 |---|---|---|---|---|
 | Juandome11 | `EmpleadoApiController` (`/api/empleados`) | `POST /api/empleados`: alta de un cocinero o cajero en la unidad del responsable | Cuerpo JSON: `tipo`, `rolCocina` o `turno`, `nombre`, `apellido`, `dni`, `email`, `fechaNacimiento`, `fechaIngreso` | [PR #7](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/7) |
 | Juandome11 | | `GET /api/empleados`: empleados activos de la unidad | `texto` (nombre o apellido), `dni`, `tipo` (`COCINERO` o `CAJERO`); todos opcionales | [PR #7](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/7) |
-| MarioArcade | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
-| MarioArcade | | `GET` _(a completar)_ | | _a completar_ |
+| MarioArcade | `FestivalApiController` (`/api/festivales`) | `POST /api/festivales`: alta de un festival con sus costos (solo ADMIN) | Cuerpo JSON: `nombre`, `temporada`, `fechaInicio`, `fechaFin` y los costos `costoPorSuperficie`, `costoPorMontaje`, `plusElectricidad`, `sueldoBase`, `montoAnioAntiguedad`, `plusCocinero`, `plusCocineroAyudante`, `plusLavaplatos` | [PR #8](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/8) |
+| MarioArcade | | `GET /api/festivales`: festivales filtrados, ordenados por fecha de inicio (cualquier usuario autenticado) | `nombre`, `temporada`, `desde`, `hasta` (yyyy-MM-dd); todos opcionales | [PR #8](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/8) |
 | nahuelp22 | `RentabilidadApiController` (`/api`) | `POST /api/platos`: alta de un plato en la unidad del responsable | Cuerpo JSON: `nombre`, `precioVenta`, `costoProduccion` | [PR #9](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/9) |
 | nahuelp22 | | `GET /api/rentabilidad`: rentabilidad neta de las unidades de un festival (solo ADMIN) | `festivalId` (obligatorio), `unidad`, `desde`, `hasta` (opcionales) | [PR #9](https://github.com/Juandome11/TPGrupalOO2Hito2Grupo02/pull/9) |
 | richarttttt | _(a completar)_ | `POST` _(a completar)_ | | _a completar_ |
