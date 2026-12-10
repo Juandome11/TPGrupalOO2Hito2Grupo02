@@ -13,6 +13,8 @@ public interface IUnidadVentaService {
 
 	List<UnidadVenta> findByFestival(Long festivalId);
 
+	List<UnidadVenta> buscar(String nombre, String codigo, Long festivalId, String tipo);
+
 	/** Unidad que tiene asignada el responsable con ese usuario. */
 	Optional<UnidadVenta> findByResponsableUsername(String username);
 }
