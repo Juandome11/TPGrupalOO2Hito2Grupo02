@@ -1,5 +1,6 @@
 package com.unla.epicentrogourmet.services.implementation;
-
+import java.util.List;
+import com.unla.epicentrogourmet.dtos.api.PedidoResponseDTO;
 import com.unla.epicentrogourmet.dtos.PedidoDTO;
 import com.unla.epicentrogourmet.entities.DetallePedido;
 import com.unla.epicentrogourmet.entities.Pedido;
@@ -12,6 +13,7 @@ import com.unla.epicentrogourmet.repositories.IPlatoRepository;
 import com.unla.epicentrogourmet.repositories.IUnidadVentaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 
 import java.time.LocalDate;
 
@@ -87,5 +89,11 @@ public class PedidoService {
             detalle.setCantidad(detalleDto.getCantidad() > 0 ? detalleDto.getCantidad() : 1);
             detallePedidoRepository.save(detalle);
         }
+    }
+    public List<PedidoResponseDTO> buscarPedidos(LocalDate fecha, Long festivalId, Long unidadId) {
+        return pedidoRepository.buscarConFiltros(fecha, festivalId, unidadId)
+                .stream()
+                .map(PedidoResponseDTO::de)
+                .toList();
     }
 }

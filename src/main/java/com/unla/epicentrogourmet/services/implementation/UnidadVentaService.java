@@ -3,6 +3,7 @@ package com.unla.epicentrogourmet.services.implementation;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.Locale;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -143,6 +144,20 @@ public class UnidadVentaService implements IUnidadVentaService {
 	public List<UnidadVenta> findByFestival(Long festivalId) {
 		return unidadVentaRepository.findByFestivalId(festivalId);
 	}
+
+	@Override
+    @Transactional(readOnly = true)
+    public List<UnidadVenta> buscar(String nombre, String codigo, Long festivalId, String tipo) {
+        String tipoNormalizado = tipo == null || tipo.isBlank() ? null : tipo.trim().toUpperCase(Locale.ROOT);
+        if (tipoNormalizado != null && !tipoNormalizado.equals("FOOD_TRUCK") && !tipoNormalizado.equals("DESARMABLE")) {
+            throw new NegocioException("El tipo debe ser FOOD_TRUCK o DESARMABLE.");
+        }
+        return unidadVentaRepository.buscar(textoONull(nombre), textoONull(codigo), festivalId, tipoNormalizado);
+    }
+
+    private String textoONull(String valor) {
+        return valor == null || valor.isBlank() ? null : valor.trim();
+    }
 
 	@Override
 	public Optional<UnidadVenta> findByResponsableUsername(String username) {

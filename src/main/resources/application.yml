@@ -13,7 +13,7 @@ spring:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
     username: micuenta@gmail.com
-    password: noche
+    password: micuenta
     properties:
       mail.smtp.auth: true
       mail.smtp.starttls.enable: true
